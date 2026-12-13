@@ -57,7 +57,8 @@
 \newcommand{\subrole}[3]{%
   \stepcounter{tl}%
   \vspace{3pt}%
-  \makebox[0pt][r]{\tikz[remember picture,baseline=-0.33em]{\node[circle,fill=tldot,inner sep=0pt,minimum size=4.6pt] (d\thetl) {};}\hspace{5.7pt}}%
+  \makebox[0pt][r]{\tikz[remember picture,baseline=-0.33em]{\node[circle,fill=tldot,inner sep=0pt,minimum size=4.6pt] (d\thetl) {};}%
+  \ifnum\value{tl}=2\tikz[remember picture,overlay]{\draw[line width=2.6pt,color=tlline] ([yshift=-6.5pt]d1.south) -- ([yshift=6.5pt]d2.north);}\fi\hspace{5.7pt}}%
   \textbf{#1} \textnormal{\textcolor{midgrey}{--- #2}}%
   \hfill\textcolor{midgrey}{\textit{#3}}%
   \vspace{1pt}%
@@ -66,11 +67,7 @@
   {\begin{list}{}{\setlength{\leftmargin}{11pt}\setlength{\rightmargin}{0pt}%
      \setlength{\topsep}{0pt}\setlength{\parsep}{0pt}\setlength{\itemsep}{0pt}%
      \setlength{\partopsep}{0pt}\setlength{\listparindent}{0pt}\setcounter{tl}{0}}\item[]}
-  {\end{list}%
-   \begin{tikzpicture}[remember picture,overlay]
-     \draw[line width=2.6pt,color=tlline]
-       ([yshift=-6.5pt]d1.south) -- ([yshift=6.5pt]d2.north);
-   \end{tikzpicture}}
+  {\end{list}}
 
 \newcommand{\project}[2][]{%
   \vspace{5pt}%
@@ -158,71 +155,39 @@ Bharati Vidyapeeth, Pune \hfill 2022 -- 2026
 \end{itemize}
 
 % ── PROJECTS ───────────────────────────────────────────────────────────────
-\newpage
 \section{Projects}
 
-\project[React, TypeScript, Python, Clerk, GitHub Actions]{Aphelion --- Social Video Publishing Platform}
+\project[React, TypeScript, Python, GitHub Actions]{Aphelion --- Social Video Publishing Platform}
 \begin{itemize}
-  \item Full-stack app to upload a video once and publish or schedule it to LinkedIn from one dashboard, with roles, user approval, an admin panel and a per-post audit log; publishing verified against the live LinkedIn API.
-  \item Added an AI assistant that picks the reel, drafts three captions from a one-line brief and proposes a post time, plus automatic thumbnail selection by scoring frames; sign-in via Clerk (LinkedIn, Google, GitHub) with guest accounts.
-  \item \textbf{289 tests} (253 pytest + 36 Vitest) run in CI on every push; deployed on Vercel and Render.
+  \item Upload a video once and publish or schedule it to LinkedIn (verified on the live API), with roles, approvals, an audit log and an AI assistant that drafts captions and post times; 289 tests in CI.
 \end{itemize}
 
-\project[Python, React, TypeScript, GitHub Actions, Vercel]{Orbit --- Systematic Trading Research Tool}
+\project[Python, React, TypeScript, GitHub Actions]{Orbit --- Systematic Trading Research Tool}
 \begin{itemize}
-  \item 24/7 trading assistant for BTC, ETH, SOL and silver: a self-learning RSI-divergence model on 1H/4H/1D/1W that retrains hourly on graded signals and user feedback, with backtests, live-vs-backtest drift checks and a trade journal.
-  \item Runs serverless on GitHub Actions with results in a private data repo, behind an installable, keyboard-first web terminal on Vercel; tested ${\sim}$33,000 timed Vedic sky events as signals with multiple-testing correction (Romano--Wolf) and found no edge.
+  \item Self-learning RSI-divergence model for BTC, ETH, SOL and silver that retrains hourly, with backtests, drift checks and a journal, running serverless on GitHub Actions behind an installable web terminal.
 \end{itemize}
 
 \project[Python, FastAPI, Next.js, Postgres]{Drishti --- Vedic Astrology Engine}
 \begin{itemize}
-  \item Computes sidereal charts, all 16 divisional (varga) charts and Vimshottari dasha from JPL ephemeris data (Skyfield); saves kundlis in Postgres (Neon) and exports them as structured text for use with an LLM. Frontend and API auto-deploy to Vercel.
+  \item Sidereal charts, 16 varga charts and Vimshottari dasha from JPL ephemeris data; saved charts in Postgres with a structured export for LLM use.
 \end{itemize}
 
-\project[Python, React, TypeScript, Postgres, Redis]{Company \& Contact Discovery Pipeline}
+\project[Python, React, Postgres, Redis]{Company \& Contact Discovery Pipeline}
 \begin{itemize}
-  \item Pipeline that discovers companies from free public sources (job boards, YC, SEC EDGAR, press RSS), finds and scores contacts against a profile, and drafts outreach emails for review; React control panel with live runs, schedules and a review queue. Nothing is sent without approval.
+  \item Finds companies and contacts from public sources, scores them against a profile and drafts outreach emails for review.
 \end{itemize}
 
-\project[MERN, PWA]{Dentiq --- Dental Clinic CRM}
+\project[MERN, PWA]{Dentiq \& Progress Tracker}
 \begin{itemize}
-  \item Fast, minimal CRM for a solo-doctor clinic: patient records, visit queue, payments, WhatsApp reminders (Business Cloud API), 3D splash screen in three.js, installable PWA, and CI with Vercel auto-deploy.
-\end{itemize}
-
-\project[MERN, PWA]{Progress Tracker --- Nested Timeline Tracker}
-\begin{itemize}
-  \item Built a MERN tracker with nested sub-timelines, streaks, filters and elapsed-time bars; paste a list to create sub-timelines in one step; installable PWA with tests and GitHub Actions auto-deploy to Vercel.
-\end{itemize}
-
-\project{rokda.com --- Forex \& Crypto Insights Platform}
-\begin{itemize}
-  \item Designed trader-focused user flows for analytics and emotional bias tracking;
-        introduced a data-UX system linking behaviour patterns to market bias decisions.
-  \item Tools: Figma, Notion
+  \item Dentiq: dental clinic CRM with patient records, visit queue and WhatsApp reminders. Progress Tracker: nested-timeline tracker with streaks. Both installable PWAs with CI/CD to Vercel.
 \end{itemize}
 
 % ── EXTRA-CURRICULARS ──────────────────────────────────────────────────────
 \section{Extra-Curriculars}
-
-\role{Predictive Astrology, Level 1}{FORE School of Management \& School of Vedic Sciences}{Pursuing}
-
-\role{Design Head}{CLIXZY Media Pvt Ltd}{Feb 2023 -- Feb 2025}
 \begin{itemize}
-  \item Managed event logistics and visual identity for Bhartiyam Fest; oversaw junior
-        designers and maintained brand consistency across all collateral.
-\end{itemize}
-
-\role{Creativity \& Design Coordinator}{ECSA, BVCOE}{Feb 2023 -- Feb 2024}
-\begin{itemize}
-  \item Directed inter-college branding and social campaigns; introduced design templates
-        and tracked CTR via Looker Studio SQL dashboards ---
-        boosting event registrations by \textbf{63\%}.
-\end{itemize}
-
-\role{Jr.\ Data Analyst}{Entrepreneurship \& Development Cell (EDC)}{Nov 2022 -- Feb 2023}
-\begin{itemize}
-  \item Consolidated datasets from campus ambassadors using Pandas ETL and SQL; built
-        dashboards visualising Tier\,1/2/3 performance and improved reporting time
-        by \textbf{50\%}.
+  \item \textbf{Predictive Astrology, Level 1} (pursuing) --- FORE School of Management \& School of Vedic Sciences.
+  \item \textbf{Design Head}, CLIXZY Media (2023--2025): led visual identity for Bhartiyam Fest and a team of junior designers.
+  \item \textbf{Creativity \& Design Coordinator}, ECSA, BVCOE (2023--2024): ran branding and social campaigns that lifted event registrations by \textbf{63\%}.
+  \item \textbf{Jr.\ Data Analyst}, EDC (2022--2023): built Pandas/SQL dashboards that cut reporting time by \textbf{50\%}.
 \end{itemize}
 \end{document}
