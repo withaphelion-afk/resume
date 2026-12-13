@@ -1,0 +1,44 @@
+name: Build PDFs
+
+on:
+  push:
+    branches: [main]
+    paths: ['**.tex', '.github/workflows/build-pdf.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install XeLaTeX
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            texlive-xetex texlive-latex-extra texlive-pictures fonts-lmodern lmodern
+
+      - name: Compile every .tex file
+        run: |
+          shopt -s nullglob
+          for f in *.tex; do
+            echo "::group::$f"
+            xelatex -interaction=nonstopmode -halt-on-error "$f"
+            xelatex -interaction=nonstopmode -halt-on-error "$f"
+            echo "::endgroup::"
+          done
+
+      - name: Commit updated PDFs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- *.pdf
+          if git diff --cached --quiet; then
+            echo "PDFs unchanged"
+          else
+            git commit -m "Rebuild PDFs from LaTeX sources"
+            git push
+          fi
