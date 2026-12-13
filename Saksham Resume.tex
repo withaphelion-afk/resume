@@ -157,19 +157,32 @@ Bharati Vidyapeeth, Pune \hfill 2022 -- 2026
 \newpage
 \section{Projects}
 
-\project[React, Python, AWS S3/CloudFront, GitHub Actions]{Aphelion --- Social Video Publishing Platform}
+\project[React, TypeScript, Python, Clerk, GitHub Actions]{Aphelion --- Social Video Publishing Platform}
 \begin{itemize}
-  \item Full-stack app to upload a video once and publish or schedule it to LinkedIn, with roles, approvals and per-post audit trails; verified against the live LinkedIn API. Deployed via Vercel, Render and an S3/CloudFront media pipeline with CI/CD.
+  \item Full-stack app to upload a video once and publish or schedule it to LinkedIn from one dashboard, with roles, user approval, an admin panel and a per-post audit log; publishing verified against the live LinkedIn API.
+  \item Added an AI assistant that picks the reel, drafts three captions from a one-line brief and proposes a post time, plus automatic thumbnail selection by scoring frames; sign-in via Clerk (LinkedIn, Google, GitHub) with guest accounts.
+  \item \textbf{289 tests} (253 pytest + 36 Vitest) run in CI on every push; deployed on Vercel and Render.
 \end{itemize}
 
-\project[Python, React, GitHub Actions]{Orbit --- Systematic Trading Research Tool}
+\project[Python, React, TypeScript, GitHub Actions, Vercel]{Orbit --- Systematic Trading Research Tool}
 \begin{itemize}
-  \item Built a self-learning RSI-divergence model with per-timeframe backtests, alerts and an installable web terminal; tested an astrology-based signal with multiple-testing correction (Romano--Wolf) and found no edge (the Astro-prediction interface is part of this research).
+  \item 24/7 trading assistant for BTC, ETH, SOL and silver: a self-learning RSI-divergence model on 1H/4H/1D/1W that retrains hourly on graded signals and user feedback, with backtests, live-vs-backtest drift checks and a trade journal.
+  \item Runs serverless on GitHub Actions with results in a private data repo, behind an installable, keyboard-first web terminal on Vercel; tested ${\sim}$33,000 timed Vedic sky events as signals with multiple-testing correction (Romano--Wolf) and found no edge.
+\end{itemize}
+
+\project[Python, FastAPI, Next.js, Postgres]{Drishti --- Vedic Astrology Engine}
+\begin{itemize}
+  \item Computes sidereal charts, all 16 divisional (varga) charts and Vimshottari dasha from JPL ephemeris data (Skyfield); saves kundlis in Postgres (Neon) and exports them as structured text for use with an LLM. Frontend and API auto-deploy to Vercel.
+\end{itemize}
+
+\project[Python, React, TypeScript, Postgres, Redis]{Company \& Contact Discovery Pipeline}
+\begin{itemize}
+  \item Pipeline that discovers companies from free public sources (job boards, YC, SEC EDGAR, press RSS), finds and scores contacts against a profile, and drafts outreach emails for review; React control panel with live runs, schedules and a review queue. Nothing is sent without approval.
 \end{itemize}
 
 \project[MERN, PWA]{Dentiq --- Dental Clinic CRM}
 \begin{itemize}
-  \item Fast, minimal CRM for a solo-doctor clinic: patient records, WhatsApp template messaging (Graph API), installable PWA, 6-hour sessions with auto-logout, and Vercel CI/CD with a cron endpoint.
+  \item Fast, minimal CRM for a solo-doctor clinic: patient records, visit queue, payments, WhatsApp reminders (Business Cloud API), 3D splash screen in three.js, installable PWA, and CI with Vercel auto-deploy.
 \end{itemize}
 
 \project[MERN, PWA]{Progress Tracker --- Nested Timeline Tracker}
@@ -186,6 +199,8 @@ Bharati Vidyapeeth, Pune \hfill 2022 -- 2026
 
 % ── EXTRA-CURRICULARS ──────────────────────────────────────────────────────
 \section{Extra-Curriculars}
+
+\role{Predictive Astrology, Level 1}{FORE School of Management \& School of Vedic Sciences}{Pursuing}
 
 \role{Design Head}{CLIXZY Media Pvt Ltd}{Feb 2023 -- Feb 2025}
 \begin{itemize}
